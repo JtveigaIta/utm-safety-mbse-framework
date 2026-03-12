@@ -1,0 +1,57 @@
+{
+  "nodes": [
+    {
+      "data": {
+        "id": "Loss_of_Separation"
+      }
+    },
+    {
+      "data": {
+        "id": "Conflict_Detection_Failure"
+      }
+    },
+    {
+      "data": {
+        "id": "Communication_Failure"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "data": {
+        "source": "Loss_of_Separation",
+        "target": "Conflict_Detection_Failure"
+      }
+    },
+    {
+      "data": {
+        "source": "Loss_of_Separation",
+        "target": "Communication_Failure"
+      }
+    },
+    {
+      "data": {
+        "source": "Conflict_Detection_Failure",
+        "target": "Trajectory_Prediction_Error"
+      }
+    },
+    {
+      "data": {
+        "source": "Conflict_Detection_Failure",
+        "target": "Surveillance_Latency"
+      }
+    },
+    {
+      "data": {
+        "source": "Communication_Failure",
+        "target": "Data_Link_Loss"
+      }
+    },
+    {
+      "data": {
+        "source": "Communication_Failure",
+        "target": "Network_Congestion"
+      }
+    }
+  ]
+}

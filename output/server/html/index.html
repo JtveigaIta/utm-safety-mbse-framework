@@ -1,0 +1,334 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  <meta charset="UTF-8"/>
+  <meta name="keywords" content="strictdoc, documentation, documentation-tool, requirements-management, requirements, documentation-generator, requirement-specifications, requirements-engineering, technical-documentation, requirements-specification"/>
+  <meta name="description" content="strictdoc. Software for technical documentation and requirements management."/>
+  <meta name="strictdoc-export-type" content="webserver">
+  
+  <meta name="strictdoc-document-level" content="0">
+
+  <link rel="shortcut icon" href="_static/favicon.ico" type="image/x-icon"/>
+
+  
+  
+  <link rel="stylesheet" href="_static/base.css"/>
+  <link rel="stylesheet" href="_static/layout.css"/>
+  <link rel="stylesheet" href="_static/content.css"/>
+  <link rel="stylesheet" href="_static/node.css"/>
+  <link rel="stylesheet" href="_static/node_content.css"/>
+  <link rel="stylesheet" href="_static/element.css"/>
+  <link rel="stylesheet" href="_static/form.css"/>
+  <link rel="stylesheet" href="_static/requirement__temporary.css"/>
+  <link rel="stylesheet" href="_static/autogen.css"/>
+  <link rel="stylesheet" href="_static/pygments.css"/>
+  
+  <link rel="stylesheet" href="_static/project_tree.css"/>
+
+
+  
+  <script src="_static/stimulus_umd.min.js"></script>
+  <script>
+    Stimulus.application = Stimulus.Application.start();
+  </script>
+
+  <script src="_static/collapsible_tree.js"></script>
+  <script src="_static/stable_uri_forwarder.js" id="stable_uri_forwarder"></script>
+
+  
+  <script src="_static/project_tree.js"></script>
+
+  <script type="module">
+    import hotwiredTurbo from "/_static/turbo.min.js";
+  </script>
+  <script src="_static/controllers/editable_field_controller.js"></script>
+  <script src="_static/controllers/modal_controller.js"></script>
+
+  <title>
+  Untitled Project - Project index
+</title>
+
+  
+</head>
+
+<body data-viewtype="document-tree" data-turbo="false">
+
+<div class="mars">
+  
+  
+<sdoc-toast id="connection_status"></sdoc-toast>
+
+<script>
+  var clientId = Date.now();
+  var ws_protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+  var ws = new WebSocket(`${ws_protocol}//${window.location.host}/ws/${clientId}`);
+  ws.onmessage = function(event) {
+    // Nothing just yet.
+  };
+  ws.onopen = function(e) {
+    // Nothing just yet.
+  }
+  ws.onclose = function(e) {
+    document.getElementById("connection_status").innerHTML = `
+      Connection with the server is lost.
+      <a href="#" onclick="location.reload(); return false;">Click to reload</a>
+    `;
+  };
+  window.onbeforeunload = function (e) {
+    // Suprisingly, the last milleseconds of the page lifecycle let the page
+    // still update its HTML which creates a visual artefact when refreshing the
+    // page in the browser continuously.
+    // This event ensures that we disable websockets when the page is about to
+    // be refreshed/left.
+    ws.onclose = null;
+  };
+
+</script>
+  
+</div>
+
+  <div class="layout" id="layout">
+
+    <nav class="layout_nav">
+      
+  <div class="nav">
+
+
+
+  <a
+    data-link="index"
+    class="nav_button"
+    href="index.html"
+    title="Project index">
+    <svg class="svg_icon" width="16" height="16" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <line x1="9" y1="4" x2="7" y2="4"></line>
+  <line x1="12" y1="9" x2="12" y2="7"></line>
+  <line x1="6" y1="10" x2="10" y2="6"></line>
+  <circle cx="4" cy="12" r="2.25"></circle>
+  <circle cx="12" cy="4" r="2.25"></circle>
+  <circle cx="4" cy="4" r="2.25"></circle>
+  <circle cx="12" cy="12" r="2.25"></circle>
+</svg>
+  </a><a
+    data-link="search"
+    class="nav_button"
+    href="search"
+    title="Search"
+    data-testid="project-tree-link-search"
+  >
+    <svg class="svg_icon" width="16" height="16" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <line x1="14.5" y1="14.5" x2="11" y2="11" stroke-linecap="round"></line>
+  <circle cx="7" cy="7" r="5"></circle>
+</svg>
+  </a></div>
+
+    </nav><aside class="layout_tree">
+      
+    </aside><aside
+        data-position="right"
+        class="layout_toc"
+      >
+        
+
+      </aside><header class="layout_header">
+      <div class="header">
+
+  
+  <svg class="svg_icon" width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <polyline points="14 5 14 10.5 8 15 2 10.5 2 5 8 1 14 5 8 9.5"></polyline>
+  <polyline points="2.5 5.5 8 9.5 8 15"></polyline>
+</svg>
+  <div
+    class="header__project_name"
+    title="Untitled Project"
+  >Untitled Project
+  </div>
+
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" class="sc-gLvsXj bpkaBy"><path stroke="currentColor" d="M12.5 4.5l-5 11" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    <div class="pagetype">Project index</div>
+<turbo-frame>
+  <div class="actions_group">
+    <a
+      class="action_button"
+      href="/actions/project_index/new_document"
+      data-turbo="true"
+      title="Add new document"
+      data-testid="tree-add-document-action"
+    ><svg class="svg_icon"  width="16px" height="16px" viewBox="0 0 16 16">
+  <line x1="8" y1="3" x2="8" y2="13"></line>
+  <line x1="13" y1="8" x2="3" y2="8"></line>
+</svg> Add document</a></div>
+</turbo-frame></div>
+    </header>
+
+    <main class="layout_main">
+      
+  <div class="main">
+  <div class="dashboard">
+    <div class="dashboard-main">
+      <turbo-frame id="frame_project_tree">
+  <div class="project_tree" js-collapsible_tree>
+    
+
+      
+        
+          
+            
+
+<details open class="project_tree-folder">
+  <summary>
+    <div class="project_tree-folder-title"><svg class="svg_icon"  width="16px" height="16px" viewBox="0 0 16 16">
+  <path d="M13,12 L13,8 C13,7.5 12.5,7 12,7 L9,7 C8.5,7 8,6.5 8,6 L8,5.5 C8,5 7.5,4.5 7,4.5 C5,4.5 4,4.5 4,4.5 C3.5,4.5 3,5 3,5.5 L3,12 C3,12.5 3.5,13 4,13 L12,13 C12.5,13 13,12.5 13,12 Z"></path>
+</svg>utm-safety-mbse-framework/<svg class="svg_icon icon_collapse_expand" width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <polyline class="collapsed" points="13 7 8 12 3 7"></polyline>
+  <line class="expanded" x1="4" y1="8" x2="12" y2="8"></line>
+</svg></div>
+  </summary>
+
+  <div class="project_tree-folder-content">
+    
+      
+    
+      
+    
+      
+    
+      
+        
+          
+
+<details open class="project_tree-folder">
+  <summary>
+    <div class="project_tree-folder-title"><svg class="svg_icon"  width="16px" height="16px" viewBox="0 0 16 16">
+  <path d="M13,12 L13,8 C13,7.5 12.5,7 12,7 L9,7 C8.5,7 8,6.5 8,6 L8,5.5 C8,5 7.5,4.5 7,4.5 C5,4.5 4,4.5 4,4.5 C3.5,4.5 3,5 3,5.5 L3,12 C3,12.5 3.5,13 4,13 L12,13 C12.5,13 13,12.5 13,12 Z"></path>
+</svg>requirements/<svg class="svg_icon icon_collapse_expand" width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <polyline class="collapsed" points="13 7 8 12 3 7"></polyline>
+  <line class="expanded" x1="4" y1="8" x2="12" y2="8"></line>
+</svg></div>
+  </summary>
+
+  <div class="project_tree-folder-content">
+    
+
+    
+      
+        
+          
+
+<a
+  class="project_tree-file"
+  data-turbo="false"
+  href="utm-safety-mbse-framework/requirements/utm_system.html"
+  
+  data-testid="tree-file-link"
+>
+
+  <div class="project_tree-file-icon"><svg class="svg_icon" width="16" height="16" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <path d=" M13,13 L13,8 C13,7.5 12.6,7 12,7 L9,7 C8.5,7 8,6.5 8,6 L8,3 C8,2.5 7.5,2 7,2 L4,2 C3.5,2 3,2.5 3,3 L3,13 C3,13.5 3.5,14 4,14 L12,14 C12.6,14 13,13.5 13,13 Z M13,9 L13,8 C13,7.5 13,7 12.5,6.5 L8.5,2.5 C8,2 7.5,2 7,2 L6,2"></path>
+</svg></div>
+
+  <div class="project_tree-file-details">
+    <div class="project_tree-file-title">
+      UTM Safety Requirements
+    </div>
+    <div class="project_tree-file-name">
+      utm_system.sdoc
+    </div></div>
+</a>
+        
+      
+    
+  </div>
+</details>
+        
+      
+    
+      
+    
+      
+    
+
+    
+  </div>
+</details>
+          
+        
+      
+
+    
+  </div>
+</turbo-frame>
+    </div>
+    <div class="dashboard-aside">
+      
+      <div class="dashboard-block" id="project_tree_controls"></div>
+      
+
+      <div class="dashboard-block">
+        
+        
+        <div class="dashboard-block-title">
+          Project tree configuration
+        </div>
+
+        
+          <b>Input paths:</b>
+          
+          <code style="word-wrap: break-word;">C:\Users\Tavares\Documents\01_WIKI_QUALI_TESE\utm-safety-mbse-framework</code><br/>
+          
+        
+
+        
+
+        
+          <b>Source root path:</b>
+          <div>
+            <code style="word-wrap: break-word;">C:\Users\Tavares\Documents\01_WIKI_QUALI_TESE\utm-safety-mbse-framework</code>
+          </div>
+        
+
+        
+
+      </div>
+    </div>
+  </div>
+</div>
+
+    </main>
+
+    <footer class="layout_footer">
+      <div class="footer">
+        Built with
+        <a
+          class="strictdoc__link"
+          href="https://github.com/strictdoc-project/strictdoc"
+          target="_blank"
+        >StrictDoc</a>
+        <a
+          class="strictdoc__version"
+          href="https://github.com/strictdoc-project/strictdoc/releases/tag/0.18.1"
+          target="_blank"
+        >
+          <svg height="16" viewBox="0 0 16 16" version="1.1" width="16" >
+            <path fill-rule="evenodd" d="M2.5 7.775V2.75a.25.25 0 01.25-.25h5.025a.25.25 0 01.177.073l6.25 6.25a.25.25 0 010 .354l-5.025 5.025a.25.25 0 01-.354 0l-6.25-6.25a.25.25 0 01-.073-.177zm-1.5 0V2.75C1 1.784 1.784 1 2.75 1h5.025c.464 0 .91.184 1.238.513l6.25 6.25a1.75 1.75 0 010 2.474l-5.026 5.026a1.75 1.75 0 01-2.474 0l-6.25-6.25A1.75 1.75 0 011 7.775zM6 5a1 1 0 100 2 1 1 0 000-2z"/>
+          </svg>
+          0.18.1
+        </a>
+      </div>
+    </footer>
+
+    <aside class="layout_aside">
+      
+    </aside>
+
+  </div>
+  
+  <div id="modal"></div>
+  <div id="confirm"></div>
+  
+
+</body>
+</html>

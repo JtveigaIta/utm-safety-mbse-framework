@@ -1,0 +1,5 @@
+@prefix utm: <http://example.org/utm#> .
+
+utm:Event a rdfs:Class .
+
+utm:causes a rdf:Property .

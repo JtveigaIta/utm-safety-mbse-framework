@@ -1,0 +1,15 @@
+[DOCUMENT]
+TITLE: UTM Safety Requirements
+UID: UTM-DOC
+
+[REQUIREMENT]
+UID: UTM-REQ-001
+TITLE: Safe Separation
+STATEMENT: The UTM system shall maintain safe separation between UAVs.
+RATIONALE: Based on safety recommendations from ICAO and NASA UTM concepts.
+
+[REQUIREMENT]
+UID: UTM-REQ-002
+TITLE: Conflict Detection
+STATEMENT: The UTM system shall detect trajectory conflicts between UAVs.
+RATIONALE: Conflict detection is required to avoid mid-air collisions.

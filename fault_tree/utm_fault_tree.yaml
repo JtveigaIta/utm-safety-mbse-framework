@@ -1,0 +1,21 @@
+top_event: Loss_of_Separation
+
+nodes:
+
+  Loss_of_Separation:
+    type: OR
+    children:
+      - Conflict_Detection_Failure
+      - Communication_Failure
+
+  Conflict_Detection_Failure:
+    type: OR
+    children:
+      - Trajectory_Prediction_Error
+      - Surveillance_Latency
+
+  Communication_Failure:
+    type: OR
+    children:
+      - Data_Link_Loss
+      - Network_Congestion
